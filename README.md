@@ -25,7 +25,7 @@ STEP 1: Comparative Analysis of Mutational Spectra, Nucleotide Skew, and
         Amino Acid Composition (Figure 1)
 ================================================================================
 
-Script: Picture 1.R  
+Script: Figure_1.R  
 OVERVIEW:
 This script performs the primary statistical analyses and generates Figure 1, 
 the main summary visualization of our first study. It compares evolutionary 
@@ -69,7 +69,7 @@ STEP 2: Correlation Between Nucleotide Skew (GhAhSkew) and Avian Life-History /
         Physiological Traits (Figure 2 & Summary Table)
 ================================================================================
 
-Script: Picture 2.R  <-- (replace with your actual filename)
+Script: Figure_2.R 
 
 OVERVIEW:
 This script tests whether mitochondrial neutral nucleotide asymmetry (GhAhSkew) 
@@ -127,7 +127,7 @@ STEP 3: Nucleotide Skew Comparison Between Flying and Flightless Bird Clades
         (Figure 3 & Supplementary Material)
 ================================================================================
 
-Script: 03_figure3_flightless_birds.R  <-- (replace with your actual filename)
+Script: Figure_3.R  
 
 OVERVIEW:
 This script investigates whether the loss of flight in birds is associated 
@@ -177,7 +177,7 @@ STEP 4: Nucleotide Skew in Diving vs. Non-Diving Birds and Interaction
         Between Diving and Flight Ability (Figure 4 & Supplementary Material)
 ================================================================================
 
-Script: 04_figure4_diving_birds.R  <-- (replace with your actual filename)
+Script: Figure_4.R  
 
 OVERVIEW:
 This script examines whether diving behavior in birds is associated with shifts 
