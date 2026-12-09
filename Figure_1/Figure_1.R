@@ -45,15 +45,24 @@ new_big <- bind_rows(df_mam, df_bird) %>%
     )
   )
 
-# 2. Statistical analysis (Linear models and Wilcoxon rank-sum tests)
-TBSS_lmGh   <- lm(GhAhSkew_abs ~ scale(classbinar) + scale(TBSS), data = new_big)
-TBSS_lmGh_1 <- lm(GhAhSkew_abs ~ scale(classbinar) * scale(TBSS), data = new_big)
 
-TBSS_lmTh   <- lm(ThChSkew_abs ~ scale(classbinar) + scale(TBSS), data = new_big)
-TBSS_lmTh_1 <- lm(ThChSkew_abs ~ scale(classbinar) * scale(TBSS), data = new_big)
+# 2. Statistical analysis (Linear models and Wilcoxon rank-sum tests for 12 H-strand protein-coding genes only, excluding ND6)
+GENE_ORDER_H <- c("COX1", "COX2", "ATP8", "ATP6", "COX3", "ND3", 
+                  "ND4L", "ND4", "ND5", "CYTB", "ND1", "ND2")
+
+new_big_h <- new_big %>%
+  filter(gene_name != "ND6") %>%
+  mutate(TBSS = match(gene_name, GENE_ORDER_H))
+
+TBSS_lmGh   <- lm(GhAhSkew ~ scale(classbinar) + scale(TBSS), data = new_big_h)
+TBSS_lmGh_1 <- lm(GhAhSkew ~ scale(classbinar) * scale(TBSS), data = new_big_h)
+
+TBSS_lmTh   <- lm(ThChSkew ~ scale(classbinar) + scale(TBSS), data = new_big_h)
+TBSS_lmTh_1 <- lm(ThChSkew ~ scale(classbinar) * scale(TBSS), data = new_big_h)
 
 # Print summaries for all linear models
 lapply(list(TBSS_lmGh, TBSS_lmGh_1, TBSS_lmTh, TBSS_lmTh_1), summary)
+
 
 # Non-parametric comparison of amino acid ratios between classes
 wilcox.test(Pro_PheLeu ~ Class, data = filter(new_big, gene_name != "ND6"))
